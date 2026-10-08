@@ -23,12 +23,12 @@ namespace Assets {
         // Add the filepath to the current directory
         std::string fullpath = currentDir + "\\" + filepath;
 
-        //PrintMessage(Color::CLR_AQUA, fullpath.c_str());
+        //PrintMessage(Color::CLR_AQUA, "%s", fullpath.c_str());
 
         // Check if the file exists
         if (!Filesys::FileExists(fullpath))
         {
-            PrintMessage(Color::CLR_RED, (("Asset could not be resolved: ") + fullpath).c_str());
+            PrintMessage(Color::CLR_RED, "%s", (("Asset could not be resolved: ") + fullpath).c_str());
             return -1.0;
         }
 
@@ -38,7 +38,7 @@ namespace Assets {
         double res = static_cast<double>(spriteref);
         if (res != -1.0)
         {
-            PrintMessage(Color::CLR_GREEN, (("Loaded asset: ") + fullpath).c_str());
+            PrintMessage(Color::CLR_GREEN, "%s", (("Loaded asset: ") + fullpath).c_str());
         }
         return res; // return the sprite id
     }
@@ -104,20 +104,20 @@ namespace Assets {
         // Add the filepath to the current directory
         std::string fullpath = Filesys::GetCurrentDir() + "\\" + fpath;
 
-       // PrintMessage(Color::CLR_AQUA, fullpath.c_str());
+       // PrintMessage(Color::CLR_AQUA, "%s", fullpath.c_str());
 
 
         // Check if the file exists
         if (!Filesys::FileExists(fullpath))
         {
-            PrintMessage(Color::CLR_RED, (("Asset could not be resolved: ") + fullpath).c_str());
+            PrintMessage(Color::CLR_RED, "%s", (("Asset could not be resolved: ") + fullpath).c_str());
             return;
         }
 
         YYRValue yyrval;
         CallBuiltin(yyrval, "sprite_replace", nullptr, nullptr, {spriteID, fpath, imgnum, removebg, smooth, xorig, yorig});
         PrintMessage(Color::CLR_GREEN, 
-            ("Replaced asset: " + fullpath + " to ID: " + std::to_string((int)spriteID) + "("+LHSprites::GetSpriteName(spriteID)+")")
+            "%s", ("Replaced asset: " + fullpath + " to ID: " + std::to_string((int)spriteID) + "("+LHSprites::GetSpriteName(spriteID)+")")
             .c_str());
     }
 
