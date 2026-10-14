@@ -14,7 +14,7 @@
 
 HINSTANCE DllHandle; // Self modhandle
 
-std::string gPluginName = "sam-k0.LoopHero.AssetLoader";
+std::string gPluginName = "sam-k0.loophero.assetloader";
 YYTKPlugin* gThisPlugin = nullptr;
 
 DllExport std::string GetPluginName() // For yytk
