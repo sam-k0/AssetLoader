@@ -13,13 +13,18 @@ The following talented artists from the Loop Hero Discord Server have contribute
 
 # Ready-to-Install Mod
 
-Download [this](https://github.com/sam-k0/AssetLoader/releases/download/pack-2025.09.26/Winterland.Pack.zip) zip archive and extract it into your game folder. (The folder that contains `LoopHero.exe`)
+Download [this](https://github.com/sam-k0/AssetLoader/releases/download/pack-2026.10.28/Winterland.Pack-2026.10.28.zip) zip archive and extract it into your game folder. (The folder that contains `LoopHero.exe`)
 
 ### What does this archive include?
 - Winterland assets (Assets folder)
-- AssetLoader mod (AssetLoader.dll)
-- Loop Hero Core mod (LoopHeroCallbackCore.dll)
+- AssetLoader mod (autoexec/LH_AssetLoader.dll)
+- Loop Hero Core mod (autoexec/LoopHeroCallbackCore.dll)
+- YYToolkit (NativeMods/YYToolkit.dll)
 - Modloader (dinput8.dll)
+
+### Updating from an older pack
+The AssetLoader mod was renamed from `AssetLoader.dll` to `LH_AssetLoader.dll`.
+Delete `autoexec/AssetLoader.dll` before extracting the new archive, otherwise the mod gets loaded twice.
 
 ### How to uninstall
 Simply delete the extracted files.
