@@ -13,7 +13,7 @@ The following talented artists from the Loop Hero Discord Server have contribute
 
 # Ready-to-Install Mod
 
-Download [this](https://github.com/sam-k0/AssetLoader/releases/download/pack-2026.10.28/Winterland.Pack-2026.10.28.zip) zip archive and extract it into your game folder. (The folder that contains `LoopHero.exe`)
+Download [this](https://github.com/sam-k0/AssetLoader/releases/download/pack-2026.10.29/Winterland.Pack-2026.10.29.zip) zip archive and extract it into your game folder. (The folder that contains `LoopHero.exe`)
 
 ### What does this archive include?
 - Winterland assets (Assets folder)
