@@ -12,6 +12,28 @@
 #define _CRT_SECURE_NO_WARNINGS
 
 
+#include "Config.h"
+
+std::string cfgFilename = Filesys::GetCurrentDir() + "\\options.ini";
+std::string SectionName = "AssetLoader";
+std::string KeyNameLogLevel = "LogLevel";
+
+void LoadConfig()
+{
+    if (Filesys::FileExists(cfgFilename))
+    {
+        if (Config::KeySectionExists(cfgFilename, SectionName, KeyNameLogLevel)) {
+            // Read the value
+            gLogLevel = static_cast<LogLevel>(Config::ReadIntFromIni(cfgFilename, SectionName, KeyNameLogLevel, LOG_ERR));
+        }
+        else
+        {
+            // Write a default value
+            Config::WriteIniValue(cfgFilename, SectionName, KeyNameLogLevel, std::to_string(gLogLevel));
+        }
+    }
+}
+
 // Unload
 YYTKStatus PluginUnload()
 {
@@ -32,7 +54,8 @@ void SwitchSpriteLoop()
         std::string metaPath = Filesys::GetAssetDir() + resname + ".meta";
         if (Filesys::FileExists(metaPath))
         {
-            Misc::Print("Override sprite exists for: " + resname, Color::CLR_BRIGHTPURPLE);
+            if (gLogLevel == LOG_ALL)
+                Misc::Print("Override sprite exists for: " + resname, CLR_GREEN);
             // Read meta file
             std::map<std::string, std::string> data = Filesys::LoadDataFromFile(metaPath);
             int data_imgnum = Filesys::GetDataImageCount(data);
@@ -52,11 +75,12 @@ void SwitchSpriteLoop()
                                         Filesys::GetDataYOrigin(data));      
 
                 Assets::SetSpriteBBox(currentSprite, bbox);
-                Misc::Print("Set sprite bbox to (l,t,r,b,m)" + std::to_string(bbox.left) + "," +
-                    std::to_string(bbox.top) + "," +
-                    std::to_string(bbox.right) + "," +
-                    std::to_string(bbox.bottom) + "," +
-                    std::to_string(bbox.mode), Color::CLR_BRIGHTPURPLE);
+                if (gLogLevel == LOG_ALL)
+                    Misc::Print("Set sprite bbox to (l,t,r,b,m)" + std::to_string(bbox.left) + "," +
+                        std::to_string(bbox.top) + "," +
+                        std::to_string(bbox.right) + "," +
+                        std::to_string(bbox.bottom) + "," +
+                        std::to_string(bbox.mode), CLR_GREEN);
             }
             else // Meta file sus
             {
@@ -91,7 +115,8 @@ DWORD WINAPI SwitchSprites(HINSTANCE hModule)
         Sleep(10);
     }
 
-    Misc::Print("Swapping sprites now");
+    if (gLogLevel == LOG_ALL)
+        Misc::Print("Swapping sprites now", CLR_GREEN);
     SwitchSpriteLoop();
     return TRUE;
 }
@@ -104,6 +129,7 @@ DllExport YYTKStatus PluginEntry(
 {
     gThisPlugin = PluginObject;
     gThisPlugin->PluginUnload = PluginUnload;
+    LoadConfig();
 
     CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)LHCore::ResolveCore, gThisPlugin, 0, NULL); // Check if the Callback Core Module is loaded, and wait for it to load
     CreateThread(NULL, 0, (LPTHREAD_START_ROUTINE)SwitchSprites, NULL, 0, NULL); // Switch sprites in a different thread as soon as core is loaded

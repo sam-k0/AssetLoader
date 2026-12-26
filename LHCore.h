@@ -20,7 +20,6 @@ namespace LHCore {
 DWORD WINAPI ResolveCore(LPVOID lpParam)
 {
     YYTKPlugin* plugin = static_cast<YYTKPlugin*>(lpParam);
-    Misc::Print("Importing Core function");
     void* rawCoreReady;
     void* rawRegisterModule;
     void* rawUnregisterModule;
@@ -33,7 +32,6 @@ DWORD WINAPI ResolveCore(LPVOID lpParam)
             pCoreReady = reinterpret_cast<CoreReady>(rawCoreReady);
             if (pCoreReady() == true)
             {
-                Misc::Print("Core is present", CLR_GREEN);
                 isCoreReady = true;
 
                 // Loading register function
@@ -41,7 +39,6 @@ DWORD WINAPI ResolveCore(LPVOID lpParam)
                 {
                     pRegisterModule = reinterpret_cast<RegisterModule>(rawRegisterModule);
                     pRegisterModule(gPluginName, gThisPlugin);
-                    Misc::Print("Registered to Core", CLR_GREEN);
                 }
 
                 // Loading unregister function

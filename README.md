@@ -65,6 +65,18 @@ The `SMOOTH` variable is useless for pixelart games. It will make your sprites l
 
 More information can be found in the [GameMaker Docs](https://manual.gamemaker.io/monthly/en/#t=GameMaker_Language%2FGML_Reference%2FAsset_Management%2FSprites%2FSprite_Manipulation%2Fsprite_replace.htm&rhsearch=sprite_replace&rhhlterm=sprite_replace).
 
+## Configuration
+
+Logging can be configured in `options.ini` in the game directory:
+
+```ini
+[AssetLoader]
+LogLevel=0
+```
+
+- `0` (`LOG_ERR`, default): only log sprite-loading errors (missing spritesheets, invalid metadata, etc.).
+- `1` (`LOG_ALL`): log all sprite-loading messages.
+
 ## Further tools
 
 The `py` directory contains some scripts to help assembling a spritesheet from loose images.
