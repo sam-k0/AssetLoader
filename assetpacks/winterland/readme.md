@@ -11,20 +11,17 @@ The following talented artists from the Loop Hero Discord Server have contribute
 - Soph - [bluesky](https://bsky.app/profile/ningyousaiban.bsky.social)
 - Sparks System - [steam](https://steamcommunity.com/id/sparkssys/)
 
-# Ready-to-Install Mod
+# Installation
 
-Download [this](https://github.com/sam-k0/AssetLoader/releases/download/pack-2026.11.07/Winterland.Pack-2026.11.07.zip) zip archive and extract it into your game folder. (The folder that contains `LoopHero.exe`)
-
-### What does this archive include?
-- Winterland assets (Assets folder)
-- AssetLoader mod (autoexec/LH_AssetLoader.dll)
-- Loop Hero Core mod (autoexec/LoopHeroCallbackCore.dll)
-- YYToolkit (NativeMods/YYToolkit.dll)
-- Modloader (dinput8.dll)
+1. Install the [AssetLoader mod](https://github.com/sam-k0/AssetLoader#installation).
+2. Download [Winterland.Pack.zip](https://github.com/sam-k0/AssetLoader/releases/latest/download/Winterland.Pack.zip) and extract it into your game folder. (The folder that contains `LoopHero.exe`)
 
 ### Updating from an older pack
+The assets moved from `Assets` to `Assets/sam-k0.loophero.assetloader`.
+The old Winterland files directly in `Assets` are no longer used and can be deleted.
+
 The AssetLoader mod was renamed from `AssetLoader.dll` to `LH_AssetLoader.dll`.
-Delete `autoexec/AssetLoader.dll` before extracting the new archive, otherwise the mod gets loaded twice.
+Delete `autoexec/AssetLoader.dll` if you still have it, otherwise the mod gets loaded twice.
 
 ### How to uninstall
 Simply delete the extracted files.

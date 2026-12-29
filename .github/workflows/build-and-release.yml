@@ -39,6 +39,20 @@ jobs:
           name: LH_AssetLoader
           path: ${{ steps.dll.outputs.path }}
 
+      - name: Pack Winterland
+        shell: pwsh
+        run: |
+          $dir = "pack/Assets/sam-k0.loophero.assetloader"
+          New-Item -ItemType Directory $dir | Out-Null
+          Copy-Item assetpacks/winterland/* $dir -Exclude lands_old.png, palette.png
+          Compress-Archive -Path pack/Assets -DestinationPath Winterland.Pack.zip
+
+      - name: Upload Winterland artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Winterland.Pack
+          path: Winterland.Pack.zip
+
   release:
     name: Create release
     needs: build
@@ -56,6 +70,12 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: LH_AssetLoader
+          path: release
+
+      - name: Download Winterland artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: Winterland.Pack
           path: release
 
       - name: Create release
@@ -78,4 +98,5 @@ jobs:
             --title "Release ${DATE}" \
             --notes "Automated build of LH_AssetLoader for commit ${VERSION:0:7}" \
             --latest \
-            "release/LH_AssetLoader.dll"
+            "release/LH_AssetLoader.dll" \
+            "release/Winterland.Pack.zip"
