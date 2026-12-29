@@ -43,6 +43,8 @@ YYTKStatus PluginUnload()
 
 void SwitchSpriteLoop()
 {
+    const std::string assetDir = Filesys::GetAssetDir(gPluginName);
+
     // Iterate over all sprites in enum
     for (int sprite = 0; sprite < 1215; sprite++)
     {
@@ -51,7 +53,7 @@ void SwitchSpriteLoop()
         std::string resname = LHSprites::GetSpriteName(currentSprite);
         //Misc::Print("Checking sprite: " + resname);
         // check if meta file exists
-        std::string metaPath = Filesys::GetAssetDir() + resname + ".meta";
+        std::string metaPath = assetDir + resname + ".meta";
         if (Filesys::FileExists(metaPath))
         {
             if (gLogLevel == LOG_ALL)
@@ -68,7 +70,7 @@ void SwitchSpriteLoop()
                 Assets::BBox bbox = Assets::GetSpriteBBox(currentSprite);
 
                 // Replace sprite
-                Assets::SpriteReplace((double)currentSprite, "Assets\\"+data_spritesheet, data_imgnum,
+                Assets::SpriteReplace((double)currentSprite, data_spritesheet, data_imgnum,
                                         Filesys::GetDataDoRemoveBG(data),
                                         Filesys::GetDataDoSmooth(data),
                                         Filesys::GetDataXOrigin(data), 
@@ -90,9 +92,9 @@ void SwitchSpriteLoop()
                 {
                     Misc::Print("Invalid image count for: " + resname, Color::CLR_RED);
                 }
-                if (!Filesys::FileExists(data_spritesheet))
+                if (!Filesys::FileExists(assetDir + data_spritesheet))
                 {
-                    Misc::Print(Filesys::GetAssetDir() + data_spritesheet + " does not exist", Color::CLR_RED);
+                    Misc::Print(assetDir + data_spritesheet + " does not exist", Color::CLR_RED);
                 }
                 if (data_spritesheet == "")
                 {

@@ -28,11 +28,14 @@ Don't forget to install the `Callback Core`, as written in the complete guide.
 Download `LH_AssetLoader.dll` from [here](https://github.com/sam-k0/AssetLoader/releases/).
 Create another directory called `autoexec` and move the mod file there
 
-Besides that, you need to create an `Assets` folder in the root game directory.
+On first launch, the mod creates its own folder in the root game directory: `Assets/sam-k0.loophero.assetloader/`.
 This is where all your assets / sprites and metadata files will go.
 
+> [!IMPORTANT]
+> Older versions loaded everything directly from `Assets`. If you are updating or using an older asset pack, move its files into `Assets/sam-k0.loophero.assetloader/`.
+
 For a quickstart, I made this Amogus asset pack downloadable from the releases as well, which is ready to go.
-Just extract it and use the newly created `Assets` folder.
+Just extract it and put the files into `Assets/sam-k0.loophero.assetloader/`.
 
 ## Metadata files
 Each sprite needs a `.png` / `.jpg` file and a `.meta` file.
